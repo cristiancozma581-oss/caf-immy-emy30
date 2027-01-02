@@ -824,6 +824,9 @@
   // URL del backend Google Apps Script (collegato al Google Sheet)
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyEo6cyZoAfv7TF7__tvzGJU8y3Dku_F3IYivkzJYHX9ox0PFl9X5IqDMtVYOY79Cq7w/exec";
 
+  // Primo giorno prenotabile (riapertura dopo le feste). Formato: anno, mese (1-12), giorno.
+  const PRIMO_GIORNO_PRENOTABILE = new Date(2027, 1 - 1, 7);
+
   const ORARI_LAVORO = [
     { start: 10*60,   end: 13*60 },   // 10:00 - 13:00
     { start: 15*60,   end: 18*60 },   // 15:00 - 18:00
@@ -930,7 +933,7 @@
       const dataCella = new Date(anno, mese, i);
       const el = document.createElement('div');
       el.textContent = i;
-      const isPast = dataCella < oggi;
+      const isPast = dataCella < oggi || dataCella < PRIMO_GIORNO_PRENOTABILE;
       const isWeekend = dataCella.getDay() === 0 || dataCella.getDay() === 6;
       if(isPast || isWeekend){
         el.className = 'cal-day disabled';
